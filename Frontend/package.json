@@ -8,12 +8,12 @@
     "npm": ">=8.0.0"
   },
   "scripts": {
-    "dev": "node init && vite",
-    "build": "node init && vite build",
+    "dev": "vite",
+    "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "vercel-build": "npm run build",
-    "start": "node init && vite preview --port 3000"
+    "start": "vite preview --port 3000"
   },
   "dependencies": {
     "@emotion/react": "^11.11.4",

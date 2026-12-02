@@ -19,7 +19,7 @@ import { toast } from 'react-hot-toast';
 import config from '../config/config';
 import SEO from '../components/SEO/SEO';
 import Loader from '../components/Loader';
-import AuthPrompt from '../components/AuthPrompt';
+// import AuthPrompt from '../components/AuthPrompt'; // commented out: login is no longer required to checkout
 import orderService from '../services/orderService';
 import paymentService from '../services/paymentService';
 
@@ -64,9 +64,9 @@ const ShopCheckout = () => {
   const validateForm = () => {
     const errors = {};
     if (!formData.fullName.trim()) errors.fullName = 'Full name is required';
-    if (!formData.email.trim()) errors.email = 'Email is required';
-    else if (!/\S+@\S+\.\S+/.test(formData.email)) errors.email = 'Email is invalid';
+    if (formData.email.trim() && !/\S+@\S+\.\S+/.test(formData.email)) errors.email = 'Email is invalid';
     if (!formData.phone.trim()) errors.phone = 'Phone number is required';
+    else if (!/^\d{10}$/.test(formData.phone.trim())) errors.phone = 'Phone number must be 10 digits';
     if (!formData.address.trim()) errors.address = 'Street address is required';
     if (!formData.city.trim()) errors.city = 'City is required';
     if (!formData.pincode.trim()) errors.pincode = 'Pincode is required';
@@ -224,13 +224,14 @@ const ShopCheckout = () => {
     }
   };
 
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4">
-        <AuthPrompt onLogin={() => window.location.reload()} />
-      </div>
-    );
-  }
+  // Login requirement disabled: guests can checkout directly. Uncomment to re-enable login gate.
+  // if (!isAuthenticated) {
+  //   return (
+  //     <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4">
+  //       <AuthPrompt onLogin={() => window.location.reload()} />
+  //     </div>
+  //   );
+  // }
   if (loading) return <Loader text="Processing your order..." />;
 
   return (
@@ -296,7 +297,7 @@ const ShopCheckout = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 ml-1">Email Address</label>
+                      <label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-3 ml-1">Email Address (optional)</label>
                       <input
                         type="email"
                         name="email"

@@ -11,7 +11,7 @@ const shopOrderItemSchema = new mongoose.Schema({
 const shopOrderSchema = new mongoose.Schema({
   customOrderId: { type: String, unique: true, index: true },
   customerName: { type: String, required: true },
-  email: { type: String, required: true, index: true },
+  email: { type: String, required: false, index: true },
   phone: { type: String, required: true },
   address: {
     street: { type: String, required: true },
