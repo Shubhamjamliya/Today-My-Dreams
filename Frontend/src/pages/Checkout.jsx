@@ -33,7 +33,7 @@ import config from '../config/config.js';
 import apiService from '../services/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import Loader from '../components/Loader';
-import AuthPrompt from '../components/AuthPrompt';
+// import AuthPrompt from '../components/AuthPrompt'; // commented out: login is no longer required to checkout
 import FlashMessage from '../components/FlashMessage';
 
 

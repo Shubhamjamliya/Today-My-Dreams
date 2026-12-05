@@ -258,12 +258,11 @@ function AppContent() {
           </Suspense>
         } />
 
+        {/* Login requirement disabled: guests can book directly, details are collected on the checkout form. Re-add <ProtectedRoute> around <Checkout /> to restore the login gate. */}
         <Route path="/checkout" element={
-          <ProtectedRoute>
-            <Suspense fallback={<Loader size="md" text="Loading..." />}>
-              <Checkout />
-            </Suspense>
-          </ProtectedRoute>
+          <Suspense fallback={<Loader size="md" text="Loading..." />}>
+            <Checkout />
+          </Suspense>
         } />
         <Route path="/order-confirmation/:id" element={
           <Suspense fallback={<Loader size="md" text="Loading..." />}>
