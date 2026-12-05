@@ -51,7 +51,4 @@ export default {
     },
   },
   plugins: [],
-  HEAD
 };
-
-};																																																																																																																																																																																																						
